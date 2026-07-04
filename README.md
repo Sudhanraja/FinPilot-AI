@@ -408,9 +408,9 @@ Building FinPilot AI was an end‑to‑end, full‑stack engineering exercise. K
 🎓 *B.Tech — Artificial Intelligence and Data Science*
 
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/your-username)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/your-profile)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sudhanraja-s)
 
-> 🔗 *Replace the placeholder links above with your actual GitHub and LinkedIn profile URLs.*
+> 🔗 *Update the GitHub link above with your actual profile URL.*
 
 </div>
 
