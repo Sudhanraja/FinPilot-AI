@@ -1,0 +1,253 @@
+/* feature.css — shared styles for CRUD feature pages
+   (Income, Expense, Budget, Goals). Green/white FinPilot AI theme. */
+
+/* Matches the shared `.page` shell (see layout.css) so feature pages align
+   identically with Dashboard, Analytics, etc. */
+.feature {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Header — mirrors the shared `.page-header` treatment. */
+.feature-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.feature-head h1 {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.feature-sub { color: var(--fp-muted); font-size: 0.92rem; margin-top: 4px; }
+.feature-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  background: #fff;
+  border: 1px solid var(--fp-border);
+  border-radius: 14px;
+  padding: 12px 20px;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.08);
+}
+.feature-total span { font-size: 0.8rem; color: var(--fp-muted); }
+.feature-total strong { font-size: 1.4rem; color: var(--fp-secondary); }
+
+/* Banner (success / error) */
+.feature-banner {
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.feature-banner.success {
+  background: var(--fp-accent);
+  color: var(--fp-secondary);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.feature-banner.error {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Form card */
+.feature-form,
+.feature-list {
+  background: #fff;
+  border: 1px solid var(--fp-border);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 6px 20px rgba(17, 24, 39, 0.04);
+}
+.feature-form h3,
+.feature-list h3 { font-size: 1.05rem; margin-bottom: 16px; }
+
+.feature-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.feature-field { display: flex; flex-direction: column; }
+.feature-field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--fp-text);
+  margin-bottom: 6px;
+}
+/* Red asterisk marking a required field. */
+.req { color: #ef4444; margin-left: 2px; }
+.feature-field input,
+.feature-field select {
+  padding: 11px 13px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  border: 1.5px solid var(--fp-border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.feature-field input:focus,
+.feature-field select:focus {
+  border-color: var(--fp-primary);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+}
+/* Tint the native date-picker calendar icon to the emerald theme.
+   The filter recolors the default (near-black) icon to ~#10b981. */
+.feature-field input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.85;
+  filter: invert(58%) sepia(83%) saturate(430%) hue-rotate(105deg) brightness(92%) contrast(88%);
+  transition: opacity 0.15s ease;
+}
+.feature-field input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+/* Inline validation message shown under a field. Red text only — the input
+   border/box is intentionally left unchanged. */
+.feature-field-error {
+  color: #ef4444;
+  font-size: 0.78rem;
+  margin-top: 6px;
+}
+
+.feature-form-actions { display: flex; gap: 12px; margin-top: 18px; }
+
+/* Buttons */
+.btn-primary {
+  padding: 11px 22px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--fp-primary), var(--fp-secondary));
+  color: #fff;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+}
+.btn-primary:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.05); }
+.btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+
+.btn-ghost {
+  padding: 11px 20px;
+  border: 1.5px solid var(--fp-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--fp-muted);
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-ghost:hover { border-color: var(--fp-primary); color: var(--fp-primary); }
+
+/* List / table */
+.feature-loading,
+.feature-empty { color: var(--fp-muted); padding: 16px 4px; }
+
+.feature-table-wrap { overflow-x: auto; }
+.feature-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.feature-table th {
+  text-align: left;
+  padding: 10px 12px;
+  color: var(--fp-muted);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 1px solid var(--fp-border);
+}
+.feature-table td { padding: 12px; border-bottom: 1px solid var(--fp-border); }
+.feature-table tr:hover td { background: rgba(16, 185, 129, 0.04); }
+
+.amount-pos { color: var(--fp-secondary); font-weight: 600; }
+.amount-neg { color: #ef4444; font-weight: 600; }
+
+.row-actions { display: flex; gap: 8px; }
+.btn-edit, .btn-delete {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-edit { background: rgba(30, 58, 138, 0.1); color: #1e3a8a; }
+.btn-edit:hover { background: rgba(30, 58, 138, 0.2); }
+.btn-delete { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+.btn-delete:hover { background: rgba(239, 68, 68, 0.2); }
+
+/* ===================== RECORD CARDS ===================== */
+/* Responsive card grid used by Expense (and reusable for other pages). */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.record-card {
+  background: #fff;
+  border: 1px solid var(--fp-border);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.record-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(16, 185, 129, 0.12);
+  border-color: var(--fp-primary);
+}
+
+/* Budget spend-vs-limit progress. */
+.budget-progress { margin: 4px 0 2px; }
+.budget-progress-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  overflow: hidden;
+}
+.budget-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, #34d399);
+  transition: width 0.4s ease;
+}
+.budget-progress-fill.over {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+}
+.budget-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--fp-muted);
+}
+.budget-progress-meta .over-text { color: #ef4444; font-weight: 600; }
+
+.record-tag {
+  align-self: flex-start;
+  background: var(--fp-accent);
+  color: var(--fp-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.record-desc { color: var(--fp-text); font-size: 0.95rem; }
+.record-amount { font-size: 1.3rem; font-weight: 700; margin: 2px 0; }
+.record-date { color: var(--fp-muted); font-size: 0.82rem; }
+
+.record-actions { display: flex; gap: 8px; margin-top: 10px; }
+
+/* Responsive */
+@media (max-width: 600px) {
+  .feature-form-grid { grid-template-columns: 1fr; }
+  .card-grid { grid-template-columns: 1fr; }
+}

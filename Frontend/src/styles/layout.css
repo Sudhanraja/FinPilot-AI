@@ -1,0 +1,240 @@
+/* layout.css — the authenticated app shell (sidebar + navbar).
+   Shared by all feature pages. Green/white FinPilot AI theme. */
+
+:root {
+  --fp-primary: #10b981;
+  --fp-secondary: #059669;
+  --fp-accent: #ecfdf5;
+  --fp-text: #111827;
+  --fp-muted: #6b7280;
+  --fp-border: #e5e7eb;
+  --fp-bg: #f4f7fb;
+  /* Deep emerald-tinted dark for the sidebar (on-theme, keeps light text readable). */
+  --fp-sidebar: #043c30;
+  --fp-sidebar-2: #02261f;
+  --fp-sidebar-w: 240px;
+}
+
+* { box-sizing: border-box; }
+
+.layout {
+  min-height: 100vh;
+  background: var(--fp-bg);
+  font-family: "Poppins", "Segoe UI", system-ui, sans-serif;
+  color: var(--fp-text);
+}
+
+/* ===================== SIDEBAR ===================== */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--fp-sidebar-w);
+  height: 100vh;
+  background: linear-gradient(180deg, var(--fp-sidebar) 0%, var(--fp-sidebar-2) 100%);
+  color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 16px;
+  z-index: 60;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.2rem;
+  padding: 4px 8px 24px;
+}
+.sidebar-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: rgba(16, 185, 129, 0.15);
+  border-radius: 9px;
+}
+.accent { color: var(--fp-primary); }
+
+.sidebar-nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  transform: translateX(3px);
+}
+.sidebar-link.active {
+  background: linear-gradient(135deg, var(--fp-primary), var(--fp-secondary));
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+}
+.sidebar-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+}
+
+.sidebar-logout {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.sidebar-logout:hover { background: rgba(16, 185, 129, 0.28); color: #fff; }
+
+/* Copyright line at the very bottom of the sidebar. */
+.sidebar-copyright {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.72rem;
+  color: rgba(203, 213, 225, 0.55);
+}
+
+/* ===================== MAIN ===================== */
+.layout-main {
+  margin-left: var(--fp-sidebar-w);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--fp-border);
+}
+
+.topbar-toggle {
+  display: none;
+  font-size: 1.4rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--fp-text);
+}
+
+/* Clickable greeting + avatar. Reset default button chrome so it looks
+   like the previous static block, and add a subtle hover affordance. */
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  border-radius: 999px;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.topbar-user:hover { background: rgba(17, 24, 39, 0.05); }
+.topbar-hi { font-weight: 500; color: var(--fp-text); }
+.topbar-avatar {
+  width: 32px;
+  height: 32px;
+  font-size: 0.85rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--fp-primary), var(--fp-secondary));
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+/* When a picture is set, fill the circle. */
+.topbar-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.layout-content { padding: 28px 32px; flex: 1; }
+
+/* ===================== SHARED PAGE SHELL ===================== */
+/* Every feature page wraps its content in `.page` so all screens share the
+   same max width, horizontal centering, and vertical rhythm. This is what
+   keeps headers and content aligned identically across the app. */
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+/* Narrow variant for settings-style pages (e.g. Profile). */
+.page.page-narrow { max-width: 680px; }
+
+/* Shared page header — identical title/subtitle treatment everywhere. */
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.page-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--fp-text);
+  line-height: 1.2;
+}
+.page-subtitle {
+  color: var(--fp-muted);
+  font-size: 0.92rem;
+  margin-top: 4px;
+}
+.page-header-right { flex-shrink: 0; }
+
+@media (max-width: 640px) {
+  .layout-content { padding: 20px 18px; }
+  .page-header { flex-direction: column; align-items: stretch; }
+}
+
+/* Mobile overlay */
+.layout-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 55;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease;
+}
+.layout-overlay.show { opacity: 1; visibility: visible; }
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 860px) {
+  .sidebar { transform: translateX(-100%); transition: transform 0.25s ease; }
+  .sidebar.open { transform: translateX(0); }
+  .layout-main { margin-left: 0; }
+  .topbar-toggle { display: block; }
+}

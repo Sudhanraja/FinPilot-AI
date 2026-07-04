@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <!-- Light-green rounded brand tile (matches the app logo background). -->
+  <rect width="64" height="64" rx="16" fill="#ECFDF5"/>
+  <!-- FinPilot AI paper-plane mark, centered and scaled. -->
+  <g transform="translate(13 12) scale(1.6)">
+    <path d="M2 12l19-9-9 19-2-8-8-2z" fill="#10B981"/>
+  </g>
+</svg>

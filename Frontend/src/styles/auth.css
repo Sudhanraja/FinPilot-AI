@@ -1,0 +1,296 @@
+/* auth.css — shared styles for the FinPilot AI auth screens (Login + Register).
+   Split layout: emerald gradient branding panel (left) + white form card
+   (right). Both pages import this file so they match exactly.
+
+   Theme: #10B981 / #059669 · accent #ECFDF5 · text #111827 · border #E5E7EB
+*/
+
+:root {
+  --auth-primary: #10b981;
+  --auth-secondary: #059669;
+  --auth-accent: #ecfdf5;
+  --auth-text: #111827;
+  --auth-muted: #6b7280;
+  --auth-border: #e5e7eb;
+  --auth-danger: #ef4444;
+  --auth-radius: 16px;
+  --auth-radius-sm: 10px;
+}
+
+/* ===================== SPLIT SHELL ===================== */
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #f4f7fb;
+}
+
+/* ===================== LEFT BRANDING PANEL ===================== */
+.auth-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 44px;
+  color: #ffffff;
+  background: linear-gradient(160deg, var(--auth-primary) 0%, var(--auth-secondary) 100%);
+  overflow: hidden;
+}
+
+/* Logo */
+.auth-brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  position: absolute;
+  top: 40px;
+  left: 44px;
+}
+.auth-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+/* Illustration */
+.auth-illustration { margin-bottom: 30px; }
+.auth-illustration svg { width: 100%; max-width: 360px; height: auto; }
+.auth-float { animation: authFloat 5s ease-in-out infinite; }
+.float-a { animation: authFloat 5s ease-in-out infinite; transform-origin: center; }
+.float-b { animation: authFloat 5s ease-in-out infinite 1.4s; transform-origin: center; }
+@keyframes authFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.auth-brand-title {
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.auth-brand-subtitle {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 340px;
+}
+
+/* ===================== RIGHT FORM PANEL ===================== */
+.auth-form-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 40px 24px;
+  overflow-y: auto;
+}
+
+/* Copyright line under the auth card. */
+.auth-copyright {
+  font-size: 0.78rem;
+  color: var(--auth-muted, #9ca3af);
+  text-align: center;
+}
+
+/* Centered card */
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  background: #ffffff;
+  border-radius: var(--auth-radius);
+  padding: 38px 36px;
+  box-shadow: 0 24px 60px rgba(30, 58, 138, 0.12);
+  border: 1px solid var(--auth-border);
+  animation: authCardIn 0.5s ease;
+}
+@keyframes authCardIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Card brand (logo at top of card) */
+.auth-card-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--auth-text);
+  margin-bottom: 18px;
+}
+.auth-card-brand .mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: var(--auth-accent);
+  border-radius: 10px;
+}
+.auth-card-brand .accent { color: var(--auth-primary); }
+
+.auth-card-title {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--auth-text);
+  margin-bottom: 6px;
+}
+.auth-card-subtitle {
+  color: var(--auth-muted);
+  font-size: 0.93rem;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+/* ===================== FORM FIELDS ===================== */
+.auth-form { display: flex; flex-direction: column; gap: 16px; }
+
+/* Two fields side-by-side (Occupation / Income) */
+.auth-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.auth-group { display: flex; flex-direction: column; }
+.auth-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--auth-text);
+  margin-bottom: 6px;
+}
+/* Red asterisk marking a required field. */
+.req { color: #ef4444; margin-left: 2px; }
+
+.auth-input { position: relative; display: flex; align-items: center; }
+
+.auth-group input,
+.auth-group select {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--auth-text);
+  background: #ffffff;
+  border: 1.5px solid var(--auth-border);
+  border-radius: var(--auth-radius-sm);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.auth-group input::placeholder { color: #9ca3af; }
+.auth-group input:focus,
+.auth-group select:focus {
+  border-color: var(--auth-primary);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+}
+.auth-input input.has-toggle { padding-right: 60px; }
+
+/* Invalid state — red border + red message under the field */
+.auth-group.invalid input,
+.auth-group.invalid select {
+  border-color: var(--auth-danger);
+}
+.auth-group.invalid input:focus,
+.auth-group.invalid select:focus {
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12);
+}
+.auth-field-error {
+  color: var(--auth-danger);
+  font-size: 0.78rem;
+  margin-top: 5px;
+}
+
+/* Themed inline banner (replaces native alert popups). */
+.auth-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+  animation: auth-banner-in 0.25s ease;
+}
+.auth-banner svg { flex-shrink: 0; }
+.auth-banner.success {
+  background: var(--auth-accent);
+  color: var(--auth-secondary);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.auth-banner.error {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--auth-danger);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+@keyframes auth-banner-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Show/hide password toggle */
+.auth-toggle {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  color: var(--auth-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+/* ===================== BUTTON ===================== */
+.auth-button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--auth-primary), var(--auth-secondary));
+  border: none;
+  border-radius: var(--auth-radius-sm);
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+}
+.auth-button:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.05); }
+.auth-button:disabled { opacity: 0.7; cursor: not-allowed; }
+
+/* ===================== SWITCH LINK ===================== */
+.auth-switch {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: var(--auth-muted);
+}
+.auth-link { color: var(--auth-primary); font-weight: 600; text-decoration: none; }
+.auth-link:hover { text-decoration: underline; }
+
+/* ===================== RESPONSIVE ===================== */
+/* Tablet & mobile: hide branding, show only the form card */
+@media (max-width: 860px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+    background: linear-gradient(160deg, var(--auth-primary) 0%, var(--auth-secondary) 100%);
+  }
+  .auth-brand { display: none; }
+  .auth-form-panel { min-height: 100vh; padding: 20px; }
+}
+
+@media (max-width: 480px) {
+  .auth-card { padding: 30px 22px; }
+  .auth-card-title { font-size: 1.45rem; }
+  .auth-row { grid-template-columns: 1fr; }
+}
